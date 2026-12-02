@@ -1,0 +1,5 @@
+build/
+build-ninja/
+odbc-extract-temp/
+fix.png
+.launchboard-dbpass

@@ -1,38 +1,66 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#cffae3">
-  <meta name="description" content="Explore real opportunities, apply with confidence, and manage your search with Launchboard.">
-  <title>Launchboard | Find work that fits</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/" aria-label="Launchboard home"><span class="brand-mark">L</span><span>launchboard<span class="brand-period">.</span></span></a>
-      <nav class="primary-nav" aria-label="Main navigation">
-        <a href="/jobs" data-nav="jobs">Find jobs</a>
-        <a href="/employer" data-nav="employer">For employers</a>
-        <a href="/candidate" data-nav="candidate">Career centre</a>
-      </nav>
-      <div class="header-actions" id="navActions">
-        <a class="text-link" href="/login">Sign in</a>
-        <a class="button button-primary button-small" href="/signup">Create account</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#cffae3" />
+    <meta
+      name="description"
+      content="Explore real opportunities, apply with confidence, and manage your search with Launchboard."
+    />
+    <title>Launchboard | Find work that fits</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/public/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Launchboard home"
+          ><span class="brand-mark">L</span
+          ><span>launchboard<span class="brand-period">.</span></span></a
+        >
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="/jobs" data-nav="jobs">Find jobs</a>
+          <a href="/employer" data-nav="employer">For employers</a>
+          <a href="/candidate" data-nav="candidate">Career centre</a>
+        </nav>
+        <div class="header-actions" id="navActions">
+          <a class="text-link" href="/login">Sign in</a>
+          <a class="button button-primary button-small" href="/signup">Create account</a>
+        </div>
+        <button
+          class="mobile-nav-toggle"
+          id="mobileNavToggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+        >
+          Menu
+        </button>
       </div>
-      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
-    </div>
-  </header>
-  <main id="appMain" tabindex="-1"><div class="page-loading">Loading Launchboard...</div></main>
-  <footer class="site-footer">
-    <div class="footer-main"><a class="brand" href="/"><span class="brand-mark">L</span><span>launchboard<span class="brand-period">.</span></span></a><p>A clearer way to find your next role.</p><div class="footer-links"><a href="/jobs">Browse jobs</a><a href="/signup">Create an account</a><a href="/employer">Hire with us</a></div></div>
-    <div class="footer-bottom"><span>Launchboard job portal</span><span>Built for candidates and teams.</span></div>
-  </footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/app.js"></script>
-</body>
+    </header>
+    <main id="appMain" tabindex="-1"><div class="page-loading">Loading Launchboard...</div></main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand" href="/"
+          ><span class="brand-mark">L</span
+          ><span>launchboard<span class="brand-period">.</span></span></a
+        >
+        <p>A clearer way to find your next role.</p>
+        <div class="footer-links">
+          <a href="/jobs">Browse jobs</a><a href="/signup">Create an account</a
+          ><a href="/employer">Hire with us</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Launchboard job portal</span><span>Built for candidates and teams.</span>
+      </div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/public/app.js"></script>
+  </body>
 </html>
