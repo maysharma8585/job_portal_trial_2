@@ -1,3 +1,5 @@
 /build/
+/build-ninja/
+.launchboard-dbpass
 .env
 *.log
