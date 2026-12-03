@@ -1,0 +1,12 @@
+{
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/jobs/:path*", "destination": "/index.html" },
+    { "source": "/signup", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/candidate", "destination": "/index.html" },
+    { "source": "/resume", "destination": "/index.html" },
+    { "source": "/employer", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" }
+  ]
+}

@@ -19,6 +19,35 @@ const categories = [
   'Logistics & Operations',
   'Customer Service',
 ];
+const previewJobs = [
+  ['C++ Backend Engineer', 'Software & IT', 'Bengaluru, Hybrid', 'Full-time', 'INR 18-26 LPA', 'Build reliable C++ services and APIs with SQL, profiling tools, code reviews, and a small product team.'],
+  ['Frontend Developer', 'Software & IT', 'Remote, India', 'Full-time', 'INR 12-18 LPA', 'Create accessible interfaces with JavaScript, CSS, and thoughtful interaction design.'],
+  ['Registered Nurse', 'Healthcare', 'Mumbai, On-site', 'Full-time', 'INR 6-9 LPA', 'Coordinate patient care and maintain clear clinical records across rotating shifts.'],
+  ['Clinical Operations Coordinator', 'Healthcare', 'Pune, Hybrid', 'Full-time', 'INR 7-10 LPA', 'Support clinic scheduling, patient communication, and quality improvement projects.'],
+  ['Financial Analyst', 'Finance & Accounting', 'Gurugram, Hybrid', 'Full-time', 'INR 10-15 LPA', 'Prepare forecasts and help business partners make informed investment decisions.'],
+  ['Accounts Payable Specialist', 'Finance & Accounting', 'Chennai, On-site', 'Full-time', 'INR 5-8 LPA', 'Manage vendor invoices, reconcile statements, and improve month-end processes.'],
+  ['Digital Marketing Manager', 'Marketing', 'Remote, India', 'Full-time', 'INR 12-17 LPA', 'Plan measurable campaigns across search, social, and lifecycle channels.'],
+  ['Content Marketing Associate', 'Marketing & Communications', 'Delhi, Hybrid', 'Full-time', 'INR 7-10 LPA', 'Produce useful articles, newsletters, and campaign content with subject matter experts.'],
+  ['Mechanical Design Engineer', 'Engineering & Manufacturing', 'Ahmedabad, On-site', 'Full-time', 'INR 9-14 LPA', 'Develop production-ready mechanical designs and review prototypes.'],
+  ['Civil Site Engineer', 'Engineering & Manufacturing', 'Hyderabad, On-site', 'Contract', 'INR 8-12 LPA', 'Coordinate site activities and track safety, quality, and delivery milestones.'],
+  ['Secondary School Science Teacher', 'Education', 'Jaipur, On-site', 'Full-time', 'INR 5-8 LPA', 'Plan engaging science lessons and support different learning needs.'],
+  ['Learning Experience Designer', 'Education', 'Remote, India', 'Contract', 'INR 9-13 LPA', 'Turn complex material into clear online learning experiences.'],
+  ['People Operations Partner', 'Human Resources', 'Bengaluru, Hybrid', 'Full-time', 'INR 12-18 LPA', 'Support hiring, onboarding, employee relations, and practical people processes.'],
+  ['UX Product Designer', 'Design & Product', 'Mumbai, Hybrid', 'Full-time', 'INR 14-20 LPA', 'Research user needs and prototype clear product experiences with engineers.'],
+  ['Supply Chain Planner', 'Logistics & Operations', 'Pune, On-site', 'Full-time', 'INR 8-12 LPA', 'Balance demand and inventory, coordinate suppliers, and track delivery performance.'],
+  ['Customer Support Specialist', 'Customer Service', 'Remote, India', 'Full-time', 'INR 5-7 LPA', 'Resolve product questions with care and share recurring feedback with product teams.'],
+].map(([title, category, location, job_type, salary, description], index) => ({
+  id: String(index + 1),
+  title,
+  category,
+  location,
+  job_type,
+  salary,
+  description,
+  company: 'Launchboard Sample Employers',
+  employer: 'Launchboard Sample Employers',
+  status: 'published',
+}));
 let toastTimer;
 function toast(message) {
   const el = $('#toast');
@@ -28,6 +57,29 @@ function toast(message) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 5200);
 }
 async function api(path, options = {}) {
+  if (
+    location.hostname === 'jobportaltrial2-public.vercel.app' &&
+    (!options.method || options.method === 'GET')
+  ) {
+    const detail = path.match(/^\/jobs\/(\d+)$/);
+    if (detail) {
+      const job = previewJobs.find((item) => item.id === detail[1]);
+      if (job) return { job };
+    }
+    if (path === '/jobs' || path.startsWith('/jobs?')) {
+      const query = new URLSearchParams(path.split('?')[1] || '');
+      const matches = previewJobs.filter((job) => {
+        const words = `${job.title} ${job.company} ${job.description}`.toLowerCase();
+        return (
+          (!query.get('q') || words.includes(query.get('q').toLowerCase())) &&
+          (!query.get('location') || job.location.toLowerCase().includes(query.get('location').toLowerCase())) &&
+          (!query.get('type') || job.job_type === query.get('type')) &&
+          (!query.get('category') || job.category === query.get('category'))
+        );
+      });
+      return { jobs: matches };
+    }
+  }
   const headers = {
     'Content-Type': 'application/json',
     ...(state.token ? { Authorization: `Bearer ${state.token}` } : {}),
